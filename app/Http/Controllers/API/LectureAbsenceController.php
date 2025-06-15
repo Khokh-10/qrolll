@@ -71,7 +71,7 @@ class LectureAbsenceController extends Controller
 
             $status = 'Absent';
 
-            if ($absence && $absence->status === true) {
+            if ($absence && $absence->status == "true") {
                 $status = 'Present';
             }
 
@@ -108,7 +108,7 @@ class LectureAbsenceController extends Controller
                 ->where('lecture_id', $lecture->id)
                 ->first();
 
-            $status = $absence && $absence->status === true ? 'Present' : 'Absent';
+            $status = $absence && $absence->status == "true" ? 'Present' : 'Absent';
 
             return [
                 'lecture'   => $lecture,

@@ -81,7 +81,7 @@ class SectionAbsenceController extends Controller
                 ->first();
 
             $status = 'Absent';
-            if ($absence && $absence->status === true) {
+            if ($absence && $absence->status == "true") {
                 $status = 'Present';
             }
 
@@ -114,7 +114,7 @@ class SectionAbsenceController extends Controller
                 ->where('section_id', $section->id)
                 ->first();
 
-            $status = $absence && $absence->status === true ? 'Present' : 'Absent';
+            $status = $absence && $absence->status == "true" ? 'Present' : 'Absent';
             return [
                 'section'   => $section,
                 'status'       => $status,
